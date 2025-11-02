@@ -1,0 +1,36 @@
+//// same like methods or function prototypes
+public class Main {
+
+	public static void main(String[] args) {
+		
+		Pizza pizza = new Pizza("thicc crust","tomato");
+		
+		System.out.println("Here are the ingredients of your pizza: ");
+		System.out.println(pizza.bread);
+		System.out.println(pizza.sauce);	
+	}
+}
+////********************************************************************************
+
+public class Pizza {
+
+	String bread;
+	String sauce;
+	String cheese;
+	String topping;
+	
+	Pizza() {
+		
+	}
+	
+	Pizza(String bread) {
+		
+		this.bread = bread;
+	}
+	
+	Pizza(String bread,String sauce) {
+		
+		this.bread = bread;
+		this.sauce = sauce;
+	}
+}

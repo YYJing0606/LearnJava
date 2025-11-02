@@ -1,0 +1,63 @@
+public class Main {
+
+	public static void main(String[] args) {
+	
+		//// JColorChooser = A GUI mechanism that let's a user choose a color
+		
+		new MyFrame();
+	}
+}
+
+////***************************************************************************************
+import java.awt.Color;
+import java.awt.FlowLayout;
+import java.awt.Font;
+import java.awt.event.*;
+import javax.swing.*;
+
+public class MyFrame extends JFrame implements ActionListener {
+
+	JButton button;
+	JLabel label;
+	
+	MyFrame() {
+		this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		this.setLayout(new FlowLayout());
+		
+		button = new JButton("Pick a color");
+		button.addActionListener(this);
+		
+		label = new JLabel();
+		label.setBackground(Color.white);
+		label.setText("This is some text :D");
+		label.setFont(new Font("MV Boli",Font.PLAIN,100));
+
+		//// allow display background color
+		label.setOpaque(true);
+		
+		this.add(button);
+		this.add(label);
+		this.pack();
+		this.setVisible(true);
+	}
+	
+	@Override
+	public void actionPerformed(ActionEvent e) {
+
+		if (e.getSource() == button) {
+
+			//// create choose color function
+			JColorChooser colorChooser = new JColorChooser();
+
+			//// create color variable and choose by color window
+			//// set title at choose color window, .showDialog(null, title, default color)
+			Color color = JColorChooser.showDialog(null, "Pick a color...I guess", Color.black);
+
+			//// set label text color
+			label.setForeground(color);
+
+			//// set label background color
+			// label.setBackground(color);
+		}
+	}
+}

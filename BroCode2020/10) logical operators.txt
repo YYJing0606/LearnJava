@@ -1,0 +1,28 @@
+import java.util.Scanner;
+
+public class Main {
+
+	public static void main(String[] args) {
+		
+		//// Logical Operators &&, ||, !
+		
+		int temp = 26;
+		
+		if (temp > 25 && temp <= 30) {
+			System.out.println("It is normal temp.");
+		}
+		
+		Scanner scanner = new Scanner(System.in);
+		
+		System.out.println("Press q or Q to quit.");
+		String response = scanner.next();
+		
+		//// for string cannot use ==, need user .equals("")
+		if (response.equals("q") || response.equals("Q")) {
+			System.out.println("You quit the game!");
+		}
+		else {
+			System.out.println("You still in the game!");
+		}
+	}
+}

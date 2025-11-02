@@ -1,0 +1,80 @@
+public class Main {
+
+	public static void main(String[] args) {
+
+		//// JComboBox = A component that combines a button or editable field and a drop-down list
+
+		new MyFrame();
+	}
+}
+
+////***********************************************
+import java.awt.*;
+import java.awt.event.*;
+import javax.swing.*;
+
+public class MyFrame extends JFrame implements ActionListener {
+
+	//// create combobox variable
+	JComboBox comboBox;
+ 
+	MyFrame() {
+		this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		this.setLayout(new FlowLayout()); 
+
+
+		//// create selection in array, data type must use wrapper class like Integer not int
+		String[] animals = {"dog","cat","bird"};
+
+		// Integer[] animals = {1, 2, 3};
+
+		//// create combobox function and set selection
+		comboBox = new JComboBox(animals);
+
+		//// set combobox reaction
+		comboBox.addActionListener(this);
+
+
+		//// allow user edit or type in textfield to search data they want
+		// comboBox.setEditable(true);
+
+		//// show number of selection
+		// System.out.println(comboBox.getItemCount());
+
+		//// add selection at last position
+		// comboBox.addItem("horse");
+
+		//// add selection at position you want
+		// comboBox.insertItemAt("pig", 0);
+
+		//// set choice by coding from position you want
+		// comboBox.setSelectedIndex(0);
+
+		//// remove selection based on name
+		// comboBox.removeItem("cat");
+
+		//// remove selection based on position
+		// comboBox.removeItemAt(0);
+
+		//// remove all selection
+		// comboBox.removeAllItems();
+  
+
+		//// add combobox in frame
+		this.add(comboBox);
+		this.pack();
+		this.setVisible(true);
+	}
+
+	@Override
+	public void actionPerformed(ActionEvent e) {
+		if (e.getSource() == comboBox) {
+
+			//// comboBox.getSelectedItem() will return data that had selected by user
+			System.out.println(comboBox.getSelectedItem());
+
+			//// comboBox.getSelectedItem() will return index of array that had selected by user
+			// System.out.println(comboBox.getSelectedIndex());
+		}
+	}
+}

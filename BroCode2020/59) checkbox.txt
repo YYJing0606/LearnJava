@@ -1,0 +1,78 @@
+public class Main{
+
+	public static void main(String[] args) {
+	
+		//// JCheckBox = A GUI component that can be selected or deselected
+		
+		new MyFrame();
+	}
+}
+
+////***********************************
+import javax.swing.JFrame;
+import java.awt.event.ActionListener;
+import java.awt.event.ActionEvent;
+import java.awt.FlowLayout;
+import javax.swing.JCheckBox;
+import java.awt.Font;
+import javax.swing.JButton;
+import javax.swing.ImageIcon;
+
+public class MyFrame extends JFrame implements ActionListener {
+
+	JButton button;
+
+	//// create checkbox variable
+	JCheckBox checkBox;
+	ImageIcon xIcon;
+	ImageIcon checkIcon;
+	
+	MyFrame() {
+		this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		this.setLayout(new FlowLayout());
+
+
+		xIcon = new ImageIcon("X.png");
+		checkIcon = new ImageIcon("checkmark.png");
+
+
+		button = new JButton();
+		button.setText("submit");
+		button.addActionListener(this);
+
+
+		//// create checkbox function
+		checkBox = new JCheckBox();
+
+		//// set text in checkbox
+		checkBox.setText("I'm not a robot");
+
+		//// set checkbox no border
+		checkBox.setFocusable(false);
+
+		//// set text type that inside checkbox
+		checkBox.setFont(new Font("Consolas",Font.PLAIN,35));
+
+		//// set not selected checkbox icon 
+		checkBox.setIcon(xIcon);
+
+		//// set selected checkbox icon
+		checkBox.setSelectedIcon(checkIcon);
+
+
+		this.add(button);
+
+		//// add checkbox in frame
+		this.add(checkBox);
+		this.pack();
+		this.setVisible(true);
+	}
+	@Override
+	public void actionPerformed(ActionEvent e) {
+		if(e.getSource() == button) {
+
+			//// checkbox.isSelected() will return true or false depends it had been selected or not
+			System.out.println(checkBox.isSelected());
+		}
+	}
+}

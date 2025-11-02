@@ -1,0 +1,64 @@
+public class Main{
+
+	public static void main(String[] args) {
+	
+		//// JFileChooser = A GUI mechanism that let's a user choose a file (helpful for opening or saving files)
+		
+		new MyFrame();
+	}
+}
+
+////**************************************************
+import java.awt.FlowLayout;
+import java.awt.event.*;
+import java.io.File;
+import javax.swing.*;
+
+public class MyFrame extends JFrame implements ActionListener {
+
+	JButton button;
+	
+	MyFrame() {
+		this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		this.setLayout(new FlowLayout());
+
+		button = new JButton("Select File");
+		button.addActionListener(this);
+
+		this.add(button);
+		this.pack();
+		this.setVisible(true);
+	}
+	
+	@Override
+	public void actionPerformed(ActionEvent e) {
+		
+		if (e.getSource() == button) {
+
+			//// create choose file function
+			JFileChooser fileChooser = new JFileChooser();
+
+			//// sets current deafult directory
+			//// to set directory to this java project just write: new File(".")
+			fileChooser.setCurrentDirectory(new File("."));
+
+			//// System.out.print(fileChooser.showOpenDialog(null)); //// return Boolean
+
+			//// display file window that can select file to OPEN
+			int response = fileChooser.showOpenDialog(null);
+
+			//// display file window that can select file to SAVE, but not actually save
+			// int response = fileChooser.showSaveDialog(null);
+
+			// if (response == 0) { //// 0 also can
+			if (response == JFileChooser.APPROVE_OPTION) {
+
+				//// import file you choose
+				File file = new File(fileChooser.getSelectedFile().getAbsolutePath());
+
+				//// show file path
+				System.out.println(file);
+			}
+		}
+	}
+}

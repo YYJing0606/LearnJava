@@ -1,0 +1,17 @@
+
+public class Main {
+
+	public static void main(String[] args) {
+		
+		for (int i = 5; i >= 0; i--) {
+			System.out.println(i);
+		}
+		System.out.println("Happy new year!!!");
+		
+		for (int i = 5; i >= 0;) {
+			System.out.println(i);
+			i--;
+		}
+		System.out.println("Happy Birthday!!!");
+	}
+}

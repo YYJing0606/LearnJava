@@ -1,0 +1,95 @@
+public class Main{
+
+	public static void main(String[] args) {
+			
+		new MyFrame();
+	}
+}
+
+////**************************************************
+import java.awt.Color;
+import java.awt.event.*;
+import javax.swing.*;
+
+//// implements KeyListener this command allow take reaction from keyboard
+public class MyFrame extends JFrame implements KeyListener {
+
+	JLabel label;
+	ImageIcon icon;
+	
+	MyFrame() {
+		this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		this.setSize(500,500);
+		this.setLayout(null);
+
+		//// add keylistener in frame
+		this.addKeyListener(this);
+
+		icon = new ImageIcon("rocket.png");
+
+		label = new JLabel();
+		label.setBounds(0, 0, 100, 100);
+		label.setIcon(icon);
+		// label.setBackground(Color.red);
+		// label.setOpaque(true);
+
+		//// set frame color
+		this.getContentPane().setBackground(Color.black);
+		this.add(label);
+		this.setVisible(true);
+	}
+
+	@Override
+	public void keyTyped(KeyEvent e) {
+
+		//// keyTyped = Invoked when a key is typed. Uses KeyChar, char output
+		//// keyTyped is can type like wasd
+
+		//// put e.getKeyChar() in switch is to get reaction from keyboard
+		switch(e.getKeyChar()) {
+
+			//// change label location
+			//// label.getX(), label.getY() are get position from label
+			case 'a': label.setLocation(label.getX()-10, label.getY());
+				break;
+			case 'w': label.setLocation(label.getX(), label.getY()-10);
+				break;
+			case 's': label.setLocation(label.getX(), label.getY()+10);
+				break;
+			case 'd': label.setLocation(label.getX()+10, label.getY());
+				break;
+		}
+	}
+
+	@Override
+	public void keyPressed(KeyEvent e) {
+
+		//// keyPressed = Invoked when a physical key is pressed down. Uses KeyCode, int output
+		//// KeyPressed is like command, up down left right
+
+		//// left = 37 up = 38 right = 39 down = 40
+		//// put e.getKeyCode() in switch is to get reaction from keyboard
+		switch(e.getKeyCode()) {
+		case 37: label.setLocation(label.getX()-10, label.getY());
+			break;
+		case 38: label.setLocation(label.getX(), label.getY()-10);
+			break;
+		case 39: label.setLocation(label.getX()+10, label.getY());
+			break;
+		case 40: label.setLocation(label.getX(), label.getY()+10);
+			break;
+		}
+	}
+
+	@Override
+	public void keyReleased(KeyEvent e) {
+
+		//// keyReleased = called whenever a button is released
+
+		//// e.getKeyChar() is show keyboard button can type that you release
+		System.out.println("You released key char: " + e.getKeyChar());
+
+		//// e.getKeyCode() is show keyboard button code that you release
+		// System.out.println("You released key code: " + e.getKeyCode());
+	}
+}

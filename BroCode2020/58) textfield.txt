@@ -1,0 +1,80 @@
+public class Main {
+
+	public static void main(String[] args) {
+
+		//// JTextField = A GUI textbox component that can be used to add, set, or get text
+
+		new MyFrame();
+	}
+}
+
+//// *******************************************************
+import java.awt.event.ActionListener;
+import java.awt.event.ActionEvent;
+import javax.swing.JFrame;
+import java.awt.FlowLayout;
+import javax.swing.JTextField;
+import java.awt.Dimension;
+import javax.swing.JButton;
+import java.awt.Font;
+import java.awt.Color;
+
+public class MyFrame extends JFrame implements ActionListener {
+
+	JButton button;
+
+	//// create textfield variable
+	JTextField textField;
+	
+	MyFrame() {
+		this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		this.setLayout(new FlowLayout());
+
+		
+		button = new JButton("Submit");
+		button.addActionListener(this);
+
+
+		//// create textfield function
+		textField = new JTextField();
+
+		//// set textfield size
+		textField.setPreferredSize(new Dimension(250,40));
+
+		//// set text type that inside textfield
+		textField.setFont(new Font("Consolas",Font.PLAIN,35));
+
+		//// set text color that inside textfield
+		textField.setForeground(new Color(0x00FF00));
+
+		//// set textfield color
+		textField.setBackground(Color.black);
+
+		//// set color of line icon that inside textfield
+		textField.setCaretColor(Color.white);
+
+		//// set default word that inside textfield
+		textField.setText("username");
+		
+		
+		this.add(button);
+
+		//// add textfield in frame
+		this.add(textField);
+		this.pack();
+		this.setVisible(true);
+	}
+	@Override
+	public void actionPerformed(ActionEvent e) {
+		if (e.getSource() == button) {
+
+			//// textField.getText() is to get text from textfield
+			System.out.println("Welcome "+ textField.getText());
+
+			// button.setEnabled(false);
+
+			//// set textfield can edit text or not
+			// textField.setEditable(false);
+		}
+	}
+}

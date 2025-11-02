@@ -1,0 +1,20 @@
+import javax.swing.JOptionPane;
+//// import window function
+public class Main {
+
+	public static void main(String[] args) {
+		
+		String name = JOptionPane.showInputDialog("Enter your name.");
+		JOptionPane.showMessageDialog(null, "Hello " + name + ".");
+		
+		//// When want user input an integer, need to use Integer.parseInt(), then need copy "JOptionPane.showInputDialog()" inside Integer.parseInt ()
+		int age = Integer.parseInt(JOptionPane.showInputDialog("Enter your age."));
+		JOptionPane.showMessageDialog(null, name + " is " + age + " years old.");
+		
+		//// When want user input a double, need to use Double.parseDouble(), then need copy "JOptionPane.showInputDialog()" inside Double.parseDouble ()
+		double gpa = Double.parseDouble(JOptionPane.showInputDialog("Enter your gpa."));
+		JOptionPane.showMessageDialog(null, name + " gets " + gpa + " this sem.");
+		
+		System.out.println("Welcome " + name + ".");
+	}
+}

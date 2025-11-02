@@ -1,0 +1,72 @@
+public class Main { 
+
+	public static void main(String[] args) { 
+
+		ProgressBarDemo demo = new ProgressBarDemo();
+	} 
+} 
+
+////****************************************************************
+import java.awt.*;
+import javax.swing.*;
+
+public class ProgressBarDemo {
+
+	JFrame frame = new JFrame();
+
+	//// create progressbar function, JProgressBar(min, max)
+	JProgressBar bar = new JProgressBar(0,100);
+
+	ProgressBarDemo() {
+
+		//// set starting value
+		bar.setValue(0);
+
+		//// set progressbar size
+		bar.setBounds(0,0,420,50);
+
+		//// show percentage in progressbar, percentage change in real time
+		bar.setStringPainted(true);
+
+		//// set text type in progress bar
+		bar.setFont(new Font("MV Boli",Font.BOLD,25));
+
+		//// set fore color for bar
+		bar.setForeground(Color.red);
+
+		//// set background color for bar
+		bar.setBackground(Color.black);
+
+
+		//// add progressbar in frame
+		frame.add(bar);
+		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		frame.setSize(420, 420);
+		frame.setLayout(null);
+		frame.setVisible(true);
+
+
+		fill();
+	}
+	public void fill() {
+		int counter = 0;
+		
+		while (counter <= 100) {
+
+			//// set progress bar value based on counter
+			bar.setValue(counter);
+
+			try {
+				//// Thread.sleep stop this program temporary, set 1000 = 1 second
+				Thread.sleep(50);
+			} catch (InterruptedException e) {
+
+				e.printStackTrace();
+			}
+			counter += 1;
+		}
+
+		//// set text after finish progress for bar
+		bar.setString("Done! :)");
+	}
+}

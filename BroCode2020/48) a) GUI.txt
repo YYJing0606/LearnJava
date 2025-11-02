@@ -1,0 +1,50 @@
+//// import color function
+import java.awt.Color;
+//// import image function
+import javax.swing.ImageIcon;
+//// import window function
+import javax.swing.JFrame;
+
+public class Main {
+
+	public static void main(String[] args) {
+
+		//// JFrame = a GUI window to add components to
+
+		//// creates a frame
+		JFrame frame = new JFrame();
+
+		//// sets title of frame
+		frame.setTitle("JFrame title goes here");
+
+		//// exit from application or window. if default: JFrame.HIDE_ON_CLOSE, just click x on window, the program still running, you just close the window
+		//// JFrame.DO_NOTHING_ON_CLOSE, click x on window cannot close
+		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+
+		//// prevent frame from being resized
+		frame.setResizable(false);
+
+		//// sets x-dimension, and y-dimension of frame, sets window size
+		frame.setSize(420,420);
+
+		//// make frame display
+		frame.setVisible(true);
+
+		//// create an ImageIcon, need to import a png file
+		ImageIcon image = new ImageIcon("logo.png");
+
+		//// change icon of frame
+		frame.setIconImage(image.getImage());
+
+		//// change color of background
+		// frame.getContentPane().setBackground(Color.red);
+		// frame.getContentPane().setBackground(new Color(0, 0, 0));		//// black
+		// frame.getContentPane().setBackground(new Color(255, 255, 255));	//// white
+		// frame.getContentPane().setBackground(new Color(255, 0, 0));		//// red
+		// frame.getContentPane().setBackground(new Color(0, 255, 0));		//// green
+		// frame.getContentPane().setBackground(new Color(0, 0, 255));		//// blue
+		// frame.getContentPane().setBackground(new Color(0x000000));		//// black
+		// frame.getContentPane().setBackground(new Color(0xFFFFFF));		//// white
+		frame.getContentPane().setBackground(new Color(0x123456));
+	}
+}

@@ -1,0 +1,37 @@
+//// import file function
+import java.io.File;
+
+public class Main {
+
+	public static void main(String[] args) {
+  
+		//// file = An abstract representation of file and directory pathnames
+  
+		//// create a text file, left click project folder, then paste text file
+
+		//// File file = new File(insert name of text file you want);
+		//// Other example:
+		//// File file = new File("C:\\YJ\\myTextFile.txt");
+		//// File file = new File("C:/YJ/myTextFile.txt");
+		File file = new File("secret_message.txt");
+  
+		if(file.exists()) {
+			System.out.println("That file exists! :O!");
+
+			//// file.getPath() this command can display file name
+			System.out.println(file.getPath());
+
+			//// file.getAbsolutePath() this command can display file location
+			System.out.println(file.getAbsolutePath());
+
+			//// file.isFile() is a Boolean, if is file then true, if is folder then false
+			System.out.println(file.isFile());
+
+			//// after running file.delete() this command, refresh menu will see file was delete
+			// file.delete();
+		}
+		else {
+			System.out.println("That file doesn't exist :(");
+		}  
+	}
+}

@@ -1,0 +1,41 @@
+import javax.swing.JFrame;
+import java.awt.FlowLayout;
+import javax.swing.JButton;
+
+public class Main {
+
+	public static void main(String[] args) {
+
+		//// Layout Manager = Defines the natural layout for components within a container
+		//// FlowLayout = 	places components in a row, sized at their preferred size. 
+		////					If the horizontal space in the container is too small,
+		////					the FlowLayout class uses the next available row.
+		
+		JFrame frame = new JFrame();
+		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		frame.setSize(500, 500);
+
+		//// (FlowLayout.CENTER)) , Option: LEADING, CENTER, TRAILING
+		//// (FlowLayout.CENTER,0,0)) , First number horizontal spacing, second is vertical spacing
+		frame.setLayout(new FlowLayout(FlowLayout.CENTER,0,0));
+
+		/*
+		JButton button1 = new JButton("1");
+		frame.add(button1);
+		*/// below are shortcut way
+
+		frame.add(new JButton("1"));
+		frame.add(new JButton("2"));
+		frame.add(new JButton("3"));
+		frame.add(new JButton("4"));
+		frame.add(new JButton("5"));
+		frame.add(new JButton("6"));
+		frame.add(new JButton("7"));
+		frame.add(new JButton("8"));
+		frame.add(new JButton("9"));
+
+
+		//// better set this add the end
+		frame.setVisible(true);
+	}
+}

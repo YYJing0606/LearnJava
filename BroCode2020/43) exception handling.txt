@@ -1,0 +1,39 @@
+//// import exception function
+import java.util.InputMismatchException;
+import java.util.Scanner;
+
+public class Main {
+
+	public static void main(String[] args) {
+		
+		//// exception = an event that occurs during the execution of a program that,
+		////		 disrupts the normal flow of instructions
+		
+		Scanner scanner = new Scanner(System.in);
+		
+		try {
+			System.out.println("Enter a whole number to divide: ");
+			int x = scanner.nextInt();
+		
+			//// if user input a number which is 0 then will make error, so need to use "try" to exclude error user input
+			System.out.println("Enter a whole number to divide by: ");
+			int y = scanner.nextInt();
+		
+			int z = x / y;
+		
+			System.out.println("result: " + z);
+		}
+		catch(ArithmeticException e) { //// if user input 0, then display response as below
+			System.out.println("You can't divide by zero! IDIOT!");
+		}
+		catch(InputMismatchException e) { //// if user input something not related number, then display response as below
+			System.out.println("PLEASE ENTER A NUMBER OMFG!!!");
+		}
+		catch(Exception e) { //// this will catch all choice that will make error
+			System.out.println("Something went wrong");
+		}
+		finally {
+			scanner.close();
+		}		
+	}
+}

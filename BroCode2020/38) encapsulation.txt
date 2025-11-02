@@ -1,0 +1,65 @@
+
+public class Main {
+
+	public static void main(String[] args) {
+
+		Car car = new Car("Toyota", "Avanzar", 2024);
+
+		//// use car.getMake() not car.make to access private data
+		// System.out.println(car.make);
+		System.out.println(car.getMake());
+
+		//// change private data
+		// car.year = 2023;		//// cannot change private data
+		car.setYear(2023);		//// can change private data
+		System.out.println(car.getYear());
+	}
+}
+
+////******************************************************
+public class Car {
+
+	private String make;
+	private String model;
+	private int year;
+
+	/*
+	Car (String make, String model, int year) {
+		this.make = make;
+		this.model = model;
+		this.year = year;
+	}
+	*/
+
+	Car (String make, String model, int year) {
+		this.setMake(make);
+		this.setModel(model);
+		this.setYear(year);
+	}
+
+	//// want access private data in other object, need to create function as below
+	public String getMake() {
+		return make;
+	}
+
+	public String getModel() {
+		return model;
+	}
+
+	public int getYear() {
+		return year;
+	}
+
+	//// can change private data function
+	public void setMake(String make) {
+		this.make = make;
+	}
+
+	public void setModel(String model) {
+		this.model = model;
+	}
+
+	public void setYear(int year) {
+		this.year = year;
+	}
+}

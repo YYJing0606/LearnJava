@@ -1,0 +1,84 @@
+public class Main {
+  
+	public static void main(String[] args) { 
+    
+	//// JSlider =  GUI component that lets user enter a value 
+	////    by using an adjustable sliding knob on a track
+
+		SliderDemo sliderDemo = new SliderDemo();
+	}
+}
+
+////**************************************************
+import java.awt.*;
+import javax.swing.*;
+import javax.swing.event.*;
+
+//// ChangeListener can get reaction change in real time
+public class SliderDemo implements ChangeListener {
+
+	JFrame frame;
+	JPanel panel;
+	JLabel label;
+
+	//// create slider variable
+	JSlider slider;
+ 
+	SliderDemo() {
+  
+		frame = new JFrame("Slider Demo");
+		panel = new JPanel();
+		label = new JLabel();
+
+		//// create slider function, JSlider(min, max, starting point)
+		slider = new JSlider(0,100,50);
+
+		//// slider size
+		slider.setPreferredSize(new Dimension(400,200));
+
+		//// slider color that not included
+		slider.setPaintTicks(true);
+
+		//// set small tick spacing
+		slider.setMinorTickSpacing(10);
+
+
+		slider.setPaintTrack(true);
+
+		//// set big tick spacing
+		slider.setMajorTickSpacing(25);
+
+		//// show number for big tick
+		slider.setPaintLabels(true);
+
+		//// set text type for slider
+		slider.setFont(new Font("MV Boli",Font.PLAIN,15));
+
+
+		label.setFont(new Font("MV Boli",Font.PLAIN,25));
+
+		//// set slider for horizontal, vertical
+		// slider.setOrientation(SwingConstants.HORIZONTAL);
+		slider.setOrientation(SwingConstants.VERTICAL);
+
+		//// display °C
+		label.setText("°C = "+ slider.getValue());
+
+		//// set slider can be scanned for reaction
+		slider.addChangeListener(this);
+
+
+		//// add slider in panel
+		panel.add(slider);
+		panel.add(label);
+		frame.add(panel);
+		frame.setSize(420,420);
+		frame.setVisible(true);
+	}
+	@Override
+	public void stateChanged(ChangeEvent e) {
+
+		//// change value depends current slider
+		label.setText("°C = "+ slider.getValue());
+	}
+}

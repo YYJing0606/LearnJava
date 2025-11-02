@@ -1,0 +1,37 @@
+import java.util.ArrayList;
+//// same like normal array but don't need give a comfirm size, it import ArrayList function
+public class Main {
+
+	public static void main(String[] args) {
+		
+		//// Integer, Double, Character, String
+		ArrayList<String> pc = new ArrayList<String>();
+		
+		pc.add("MSI");
+		pc.add("Acer");
+		
+		//// .set(position, new data) can insert or replace data that position you want 
+		pc.set(1, "ROG");
+		
+		//// normal array use length, but arrayList use size
+		for (int i = 0; i < pc.size(); i++) {
+			System.out.println(pc.get(i));			//// .get(i) or .get(0) is assign that ArrayList data you want, not like normal array write pc[i]
+		}
+		
+		System.out.println();
+
+		//// remove an ArrayList data
+		pc.remove(1);
+		
+		for (int i = 0; i < pc.size(); i++) {
+			System.out.println(pc.get(i));
+		}
+
+		//// remove all ArrayList data
+		pc.clear();
+		
+		for (int i = 0; i < pc.size(); i++) {
+			System.out.println(pc.get(i));
+		}
+	}
+}

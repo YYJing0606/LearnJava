@@ -1,0 +1,78 @@
+//// You might want to add frame.setVisible(true) to be the very last line. Sometimes with Mac, the components won't appear until you resize the window
+
+import javax.swing.JFrame;
+//// import JLabel function
+import javax.swing.JLabel;
+import javax.swing.ImageIcon;
+import java.awt.Color;
+//// import text font function
+import java.awt.Font;
+import javax.swing.BorderFactory;
+import javax.swing.border.Border;
+
+public class Main {
+
+	public static void main(String[] args) {
+
+		//// JLabel = a GUI display area for a string of text, an image, or both
+		
+		//// import a png file
+		ImageIcon image = new ImageIcon("dude.png");
+
+		//// create border function
+		Border border = BorderFactory.createLineBorder(Color.green,3);
+		
+		//// create a label
+		JLabel label = new JLabel();
+
+		//// set text of label
+		label.setText("bro, do you even code?");
+
+		//// add icon in window
+		label.setIcon(image);
+
+		//// set TEXT ONLY in LEFT,CENTER, RIGHT of imageicon
+		label.setHorizontalTextPosition(JLabel.CENTER);
+
+		//// set TEXT ONLY in TOP,CENTER, BOTTOM of imageicon
+		label.setVerticalTextPosition(JLabel.TOP);
+
+		//// set color of text
+		label.setForeground(new Color(0x00FF00));
+
+		//// set text type
+		label.setFont(new Font("MV Boli",Font.PLAIN,100));
+
+		//// set distance of text to image
+		label.setIconTextGap(-25);
+
+		//// set background color
+		label.setBackground(Color.black);
+
+		//// after command set color above, need add command below to display background color
+		label.setOpaque(true);
+
+		//// sets border of label (not image + text)
+		label.setBorder(border);
+
+		//// set vertical position of BOTH ICON + TEXT in LEFT,CENTER, RIGHT within label
+		label.setVerticalAlignment(JLabel.CENTER);
+
+		//// set horizontal position of BOTH ICON + TEXT in TOP,CENTER, BOTTOM within label
+		label.setHorizontalAlignment(JLabel.CENTER);
+
+		//// set x,y position within frame as well as dimensions
+		// label.setBounds(100, 100, 250, 250);
+			
+		JFrame frame = new JFrame();
+		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		// frame.setSize(500,500);
+		frame.setVisible(true);	 
+		frame.add(label);
+		// frame.setLayout(null);
+
+		//// can auto adjust window size,!!! make sure add all components like label before use .pack()
+		//// use .pack() don't need label.setBounds(), frame.setSize() and frame.setLayout()
+		frame.pack();
+	}
+}

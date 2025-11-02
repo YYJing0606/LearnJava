@@ -1,0 +1,26 @@
+import java.util.Scanner;
+//// Like C++ library and define, it import user input function
+public class Main {
+
+	public static void main(String[] args) {
+		
+		//// need to create a function scanner
+		Scanner scanner = new Scanner(System.in);
+		
+		System.out.println("What is your name?");
+		String name = scanner.nextLine();
+		System.out.println("Hello " + name + ".\n");
+		
+		System.out.println("How old are you? ");
+		int age = scanner.nextInt();
+		System.out.println(name + " is " + age + " years old.\n");
+		
+		//// if don't add this commend, cannot user input other one, just for Line or called String only
+		scanner.nextLine();
+		
+		System.out.println("What is your hobby?");
+		String hobby = scanner.nextLine();
+		// String hobby = scanner.next();
+		System.out.println(hobby + " is your hobby.");
+	}
+}

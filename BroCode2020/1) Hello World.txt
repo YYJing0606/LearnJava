@@ -1,0 +1,19 @@
+
+public class Main {
+
+	public static void main(String[] args) {
+		
+		System.out.print("\tHello World!\n");
+		System.out.print("I am \"Obi Wan Kenobi\"");
+		System.out.println(" Hello there!");
+		System.out.println("\\Master Yoda");
+		
+		/*
+		 * Nothing
+		 * */
+		// Nothing
+
+		// System.out.print() in current line
+		// System.out.println() in next line
+	}
+}

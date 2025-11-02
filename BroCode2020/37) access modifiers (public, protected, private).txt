@@ -1,0 +1,56 @@
+//// create package functon
+package package1;
+//// import other package
+import package2.*;
+
+public class A {
+
+	//// protected keyword can access variable and object to subclass object, example: class that has "extends A" this word like Asub as below
+	protected String protectedMessage = "This is protected";
+
+	//// 2)
+	public static void main(String[] args) {
+		
+		C c = new C();
+		System.out.println(c.publicMessage);
+	}
+}
+
+////**************************************************
+package package1;
+import package2.*;
+
+public class B {
+
+	//// private keyword only can access variable and object in current class only. For this example, only access class B only, other cannot
+	private String privateMessage = "This is private";
+}
+
+////**************************************************
+////**************************************************
+package package2;
+import package1.*;
+
+public class C {
+
+	//// 1) no keyword means default then only can access variable and object in same package
+	String defaultMessage = "This is the default";
+
+	//// public keyword can access variable and object to all package
+	public String publicMessage = "This is public";
+}
+
+////**************************************************
+//// package1.A means import class A from package A only, * is import all
+package package2;
+// import package1.A;
+import package1.*;
+
+public class Asub extends A{
+
+	public static void main(String[] args) {
+		
+		Asub asub = new Asub();
+		System.out.println(asub.protectedMessage);
+	}
+}

@@ -1,0 +1,47 @@
+
+public class Main {
+
+	public static void main(String[] args) {
+		
+		String name = "YJ";
+
+		//// check is same or not
+		boolean result = name.equals("YJ");
+		System.out.println(result);
+		
+		result = name.equals("yj");
+		System.out.println(result);
+
+		//// check without upper or lower case
+		result = name.equalsIgnoreCase("yj");
+		System.out.println(result);
+		
+		int length = name.length();
+		System.out.println(length);
+
+		//// check position of char
+		char c = name.charAt(0);
+		System.out.println(c);
+
+		//// check position of number
+		int position = name.indexOf("J");
+		System.out.println(position);
+
+		//// check empty
+		boolean isempty = name.isEmpty();
+		System.out.println(isempty);
+		
+		String upper = name.toUpperCase();
+		System.out.println(upper);
+		
+		String lower = name.toLowerCase();
+		System.out.println(lower);
+		
+		name = "   yJ   ";
+		String trim = name.trim();
+		System.out.println(trim);
+		
+		String replace = name.replace('J', 'j');
+		System.out.println(replace);
+	}
+}

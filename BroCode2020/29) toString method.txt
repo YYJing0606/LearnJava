@@ -1,0 +1,42 @@
+
+public class Main {
+
+	public static void main(String[] args) {
+  
+		//// toString() = special method that all objects inherit, 
+		////		that returns a string that "textually represents" an object.
+		////		can be used both implicitly and explicitly
+		//// toString() function can display the data that list in that function
+  
+		Car car = new Car();
+  
+  
+		//// explicitly method
+		System.out.println(car.toString());
+  
+		//// or implicitly method
+		System.out.println(car);
+
+    
+	}
+}
+
+////***************************************
+public class Car {
+
+	String make = "Ford";
+	String model = "Mustang";
+	String color = "red";
+	int year = 2021;
+ 
+	public String toString() {
+  
+		/*
+		String myString = make + "\n" + model + "\n" + color + "\n" + year;
+		return myString;
+		*/
+
+		return make +"\n"+model+"\n"+color+"\n"+year;
+  
+	} 
+}
